@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LAYOUT UTAMA HISTORY ACTIVITY
+  Struktur:
+  - Menggunakan RelativeLayout sebagai root layout
+  - Terdiri dari header (tombol back + judul) dan daftar history
+  - Desain:
+    * Background gradient
+    * Tombol back transparan dengan ikon arrow
+    * RecyclerView untuk menampilkan data scrollable
+-->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@drawable/gradient_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HistoryActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+    </LinearLayout>
+    <!--
+      HEADER SECTION
+      Berisi tombol kembali dan judul halaman
+      Tata letak horizontal dengan gravity center
+    -->
+    <LinearLayout
+        android:id="@+id/linear0"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center">
+
+        <!--
+          TOMBOL KEMBALI
+          Desain:
+          - Ukuran 40x40dp
+          - Ikon arrow dari resource drawable
+          - Background transparan
+          - Accessible dengan contentDescription
+        -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Back" />
+
+        <!--
+          JUDUL HALAMAN
+          Teks "History" dengan style bold dan warna hitam
+        -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="History"
+            android:textColor="@color/black"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnDownload"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_download"
+        android:backgroundTint="#00000000"
+        android:contentDescription="Download"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"/>
+
+    <!--
+      MAIN CONTENT SECTION
+      Container untuk menampung RecyclerView
+      Menempati seluruh sisa ruang di bawah header
+    -->
+    <LinearLayout
+        android:layout_below="@+id/linear0"
+        android:id="@+id/lin01"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--
+          RECYCLERVIEW
+          Komponen untuk menampilkan daftar data history
+          Fitur:
+          - Scrollable secara vertikal
+          - Padding 8dp di semua sisi
+          - Mengisi seluruh ruang yang tersedia
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="8dp"/>
+    </LinearLayout>
+</RelativeLayout>

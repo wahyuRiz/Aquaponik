@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "88521475495",
+    "project_id": "aquaponik-89308",
+    "storage_bucket": "aquaponik-89308.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:88521475495:android:2314aba98053d8efb36282",
+        "android_client_info": {
+          "package_name": "com.example.aquaponik"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_MInV_x5q6g-S3TMeZOZl3RDuxBvt6Mc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

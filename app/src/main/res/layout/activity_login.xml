@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--
+        RelativeLayout sebagai layout utama.
+        Layout ini membungkus seluruh elemen UI dan memungkinkan kita menempatkan elemen secara relatif terhadap elemen lain.
+    -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:background="@drawable/gradient_background">
+
+        <!--
+            ScrollView memungkinkan pengguna menggulir layar ke bawah jika kontennya tinggi.
+            fillViewport=true artinya konten akan mengisi seluruh layar meskipun tidak cukup tinggi.
+            Background menggunakan gambar gradasi dari drawable.
+        -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center">
+
+            <!--
+                LinearLayout vertikal yang menata semua elemen UI secara atas ke bawah.
+                Padding sebesar 24dp di semua sisi, dan elemen disejajarkan ke tengah horizontal.
+            -->
+
+            <ImageView
+                android:layout_width="225dp"
+                android:layout_height="225dp"
+                android:src="@drawable/logo"
+                android:padding="10dp"
+                android:layout_marginBottom="50dp"/>
+
+            <!--
+                Logo aplikasi ditampilkan menggunakan ImageView.
+                Ukurannya 225x225dp, diberi padding 10dp dan jarak bawah 50dp dari elemen berikutnya.
+            -->
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Email"
+                android:textColorHint="@color/black"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/emailEditText"
+                    android:layout_width="match_parent"
+                    android:textColor="@color/black"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!--
+                Form input untuk email.
+                Dibungkus dalam TextInputLayout untuk tampilan material design.
+                inputType "textEmailAddress" agar keyboard memunculkan @ otomatis.
+            -->
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:layout_marginTop="16dp"
+                android:textColorHint="@color/black"
+                app:endIconMode="password_toggle"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/passwordEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:inputType="textPassword"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!--
+                Form input untuk password.
+                Ada ikon di ujung kanan untuk menampilkan/sembunyikan password (password_toggle).
+                inputType "textPassword" agar input berupa titik-titik.
+            -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/loginButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Login"
+                android:backgroundTint="#78C043"
+                android:layout_marginTop="24dp"/>
+
+            <!--
+                Tombol login dengan teks "Login".
+                Background tombol berwarna hijau (#78C043).
+                Diberi jarak atas 24dp dari input password.
+            -->
+
+            <TextView
+                android:id="@+id/registerTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Belum punya akun? Daftar"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!--
+                TextView kecil di bawah tombol login untuk navigasi ke halaman pendaftaran.
+                Diberi teks "Belum punya akun? Daftar", bisa diklik dan difokuskan.
+            -->
+
+        </LinearLayout>
+    </ScrollView>
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/loadingAnimation"
+        style="@style/LoadingButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        app:lottie_autoPlay="false"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/loading_animation" />
+
+    <!--
+        Animasi loading dari Lottie yang akan muncul saat proses login berlangsung.
+        - visibility="gone" artinya awalnya tidak terlihat.
+        - lottie_rawRes menunjuk ke file animasi JSON di folder raw.
+        - loop = true agar animasi berputar terus selama loading.
+        - autoPlay = false, jadi harus diputar manual lewat kode.
+    -->
+
+</RelativeLayout>

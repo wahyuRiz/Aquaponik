@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:elevation="4dp">
+
+    <!--
+        CardView: digunakan untuk membungkus konten dan memberikan tampilan kartu dengan bayangan.
+        - layout_width = match_parent → lebar kartu mengikuti lebar layar.
+        - layout_height = wrap_content → tinggi kartu menyesuaikan isi di dalamnya.
+        - layout_margin = 8dp → memberi jarak ke elemen lain di luar CardView.
+        - elevation = 4dp → memberi efek bayangan agar terlihat seperti mengambang.
+    -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:orientation="vertical">
+
+        <!--
+            LinearLayout vertikal di dalam kartu untuk menyusun semua teks dari atas ke bawah.
+            Padding 12dp memberi ruang di dalam kartu agar tidak terlalu rapat ke tepi.
+        -->
+
+        <TextView android:id="@+id/txtWaktu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Waktu:"
+            android:textStyle="bold"/>
+        <!-- Menampilkan waktu pencatatan data. -->
+
+        <TextView android:id="@+id/txtPh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="pH:"/>
+        <!-- Menampilkan nilai pH air dari sensor. -->
+
+        <TextView android:id="@+id/txtTds"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="TDS:"/>
+        <!-- Menampilkan nilai TDS (Total Dissolved Solids) dari air. -->
+
+        <TextView android:id="@+id/txtSuhu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Suhu:"/>
+        <!-- Menampilkan suhu air. -->
+
+        <TextView android:id="@+id/txtLevelAir"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Level Air:"/>
+        <!-- Menampilkan ketinggian atau level air dari sensor. -->
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

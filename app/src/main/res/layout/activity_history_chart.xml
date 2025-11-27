@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@drawable/gradient_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HistoryChartActivity">
+
+    <!--
+        Layout utama menggunakan RelativeLayout, yaitu jenis layout yang memungkinkan komponen di dalamnya diatur
+        posisinya relatif terhadap satu sama lain atau terhadap parent-nya.
+
+        Background menggunakan gambar gradient yang disimpan di drawable dengan nama "gradient_background".
+
+        tools:context menunjukkan bahwa layout ini digunakan oleh HistoryChartActivity (untuk preview saja di Android Studio).
+    -->
+
+    <LinearLayout
+        android:id="@+id/linear0"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center">
+
+        <!--
+            LinearLayout horizontal yang menampung tombol kembali (kiri) dan judul teks "History Chart" (kanan).
+
+            - orientation="horizontal" artinya elemen di dalam layout ini akan ditampilkan dari kiri ke kanan.
+            - gravity="center" agar isinya disejajarkan ke tengah secara vertikal.
+        -->
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Back" />
+
+        <!--
+            Tombol bergambar (ImageButton) yang berfungsi sebagai tombol kembali.
+            - Gambar panah kembali diambil dari drawable dengan nama "ic_arrow_back".
+            - Background transparan agar hanya gambar panah yang terlihat.
+        -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:text="History Chart"
+            android:textStyle="bold"/>
+
+        <!--
+            TextView yang menampilkan judul halaman yaitu "History Chart".
+            - Teks dicetak tebal dan warnanya hitam.
+        -->
+
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_below="@+id/linear0"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--
+            ScrollView digunakan agar konten bisa digulir secara vertikal jika melebihi tinggi layar.
+            ScrollView hanya boleh memiliki satu child langsung, yaitu LinearLayout di dalamnya.
+        -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!--
+                LinearLayout vertikal untuk menampung beberapa grafik (chart).
+                Setiap grafik ditampilkan dalam ukuran tetap 200dp.
+            -->
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chartPh"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_margin="8dp"/>
+
+            <!-- Grafik garis untuk menampilkan data pH -->
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chartSuhu"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_margin="8dp"/>
+
+            <!-- Grafik garis untuk menampilkan data Suhu -->
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chartTds"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_margin="8dp"/>
+
+            <!-- Grafik garis untuk menampilkan data TDS (Total Dissolved Solids) -->
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/chartLevelAir"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_margin="8dp"/>
+
+            <!-- Grafik garis untuk menampilkan data ketinggian air -->
+
+        </LinearLayout>
+
+    </ScrollView>
+</RelativeLayout>
